@@ -1,0 +1,6 @@
+<tr>
+  <td class="py-2 px-4"><%= event.provider %></td>
+  <td class="py-2 px-4"><%= event.event_type %></td>
+  <td class="py-2 px-4"><%= event.payload["email"] %></td>
+  <td class="py-2 px-4"><%= event.created_at.strftime("%Y-%m-%d %H:%M:%S") %></td>
+</tr>

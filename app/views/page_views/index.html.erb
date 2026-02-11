@@ -1,0 +1,89 @@
+<% content_for :head do %>
+  <style>
+    .pv-wrapper {
+      max-width: 760px;
+      margin: 40px auto;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .pv-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .pv-section-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 24px 0 8px;
+    }
+
+    .pv-card {
+      border: 1px solid #ddd;
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+
+    .pv-form label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .pv-form input[type="text"] {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+    }
+
+    .pv-form input[type="submit"] {
+      padding: 6px 14px;
+      font-size: 14px;
+      border-radius: 4px;
+      border: 1px solid #0b5ed7;
+      background-color: #0d6efd;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .pv-form input[type="submit"]:hover {
+      background-color: #0b5ed7;
+    }
+  </style>
+<% end %>
+
+<div class="pv-wrapper">
+  <h1 class="pv-title">Page Views</h1>
+
+  <h2 class="pv-section-title">Últimos registros</h2>
+  <div class="pv-card">
+    <div id="page_views_list">
+      <%= render @page_views %>
+    </div>
+    <% if @page_views.empty? %>
+      <p style="color:#777; text-align:center; margin:8px 0 0;">No hay registros todavía.</p>
+    <% end %>
+  </div>
+
+  <h2 class="pv-section-title">Agregar Page View</h2>
+  <div class="pv-card">
+    <%= form_with model: PageView.new, local: false, html: { class: "pv-form" } do |f| %>
+      <div>
+        <%= f.label :url, "URL" %>
+        <%= f.text_field :url, placeholder: "https://example.com" %>
+      </div>
+      <div>
+        <%= f.label :user_agent, "User Agent" %>
+        <%= f.text_field :user_agent, placeholder: "Mozilla/5.0..." %>
+      </div>
+      <%= f.submit "Add" %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,80 @@
+<div class="min-h-screen bg-gray-100">
+  <div class="max-w-4xl mx-auto py-16 px-6">
+
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-gray-900">
+        Email Events Webhook Processor
+      </h1>
+      <p class="mt-4 text-lg text-gray-600">
+        A minimal, production-ready webhook ingestion service built with Rails and MongoDB.
+      </p>
+    </div>
+
+    <div class="bg-white shadow rounded-2xl p-8 mb-8">
+      <h2 class="text-2xl font-semibold mb-4">What does it do?</h2>
+      
+      <div class="mb-6">
+        <h3 class="text-lg font-semibold mb-2 text-gray-800">Email Events (MongoDB)</h3>
+        <ul class="space-y-2 text-gray-700 ml-4">
+          <li>Receives webhook events from providers (e.g. SendGrid)</li>
+          <li>Stores events in MongoDB</li>
+          <li>Ensures idempotency</li>
+          <li>Ready for background processing</li>
+        </ul>
+      </div>
+
+      <div class="mb-6">
+        <h3 class="text-lg font-semibold mb-2 text-gray-800">Page Views (PostgreSQL)</h3>
+        <ul class="space-y-2 text-gray-700 ml-4">
+          <li>Tracks page views with URL and user agent</li>
+          <li>Stores data in PostgreSQL</li>
+          <li>Real-time updates using Turbo Streams</li>
+          <li>Automatic broadcasting when new views are created</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold mb-2 text-gray-800">Dashboard</h3>
+        <ul class="space-y-2 text-gray-700 ml-4">
+          <li>Unified view showing both Page Views and Email Events</li>
+          <li>Displays recent activity from both databases</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bg-white shadow rounded-2xl p-8">
+      <h2 class="text-2xl font-semibold mb-6">Test the endpoints</h2>
+
+      <div class="mb-6">
+        <h3 class="text-lg font-semibold mb-3 text-gray-800">Email Events Webhook</h3>
+        <pre class="bg-gray-900 text-green-400 p-4 rounded-lg text-sm overflow-x-auto"><code>curl -X POST http://localhost:3000/webhooks/email_event \
+  -H "Content-Type: application/json" \
+  -d '{
+    "provider": "sendgrid",
+    "event_type": "delivered",
+    "idempotency_key": "xyz999",
+    "email": "user@test.com"
+  }'</code></pre>
+      </div>
+
+      <div class="mb-6">
+        <h3 class="text-lg font-semibold mb-3 text-gray-800">Create Page View</h3>
+        <pre class="bg-gray-900 text-green-400 p-4 rounded-lg text-sm overflow-x-auto"><code>curl -X POST http://localhost:3000/page_views \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+    "page_view": {
+      "url": "https://example.com/page",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"
+    }
+  }'</code></pre>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold mb-3 text-gray-800">Get Page Views</h3>
+        <pre class="bg-gray-900 text-green-400 p-4 rounded-lg text-sm overflow-x-auto"><code>curl -H "Accept: application/json" http://localhost:3000/page_views</code></pre>
+      </div>
+    </div>
+
+  </div>
+</div>

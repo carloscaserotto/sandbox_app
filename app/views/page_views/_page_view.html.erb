@@ -1,0 +1,13 @@
+<div id="page_view_<%= page_view.id %>" class="pv-card" style="margin-bottom: 8px;">
+  <div style="margin-bottom: 4px;">
+    <strong>URL:</strong>
+    <span><%= page_view.url %></span>
+  </div>
+  <div style="margin-bottom: 4px; font-size: 13px;">
+    <strong>User Agent:</strong>
+    <span><%= page_view.user_agent %></span>
+  </div>
+  <div style="font-size: 11px; color: #777;">
+    <%= page_view.created_at.strftime("%Y-%m-%d %H:%M:%S") %>
+  </div>
+</div>

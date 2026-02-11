@@ -1,0 +1,4 @@
+<%= turbo_stream.append "email_events_list" do %>
+    <%= render partial: "email_event", collection: [@events.last], as: :event %>
+<% end %>
+  

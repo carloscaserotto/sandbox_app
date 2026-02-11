@@ -1,0 +1,18 @@
+<h2 class="text-2xl font-bold mb-6">Email Events</h2>
+
+<div class="overflow-x-auto">
+  <table class="min-w-full bg-white shadow-md rounded-lg overflow-hidden">
+    <thead class="bg-gray-200">
+      <tr>
+        <th class="py-2 px-4 text-left">Provider</th>
+        <th class="py-2 px-4 text-left">Event Type</th>
+        <th class="py-2 px-4 text-left">Email</th>
+        <th class="py-2 px-4 text-left">Created At</th>
+      </tr>
+    </thead>
+    <tbody id="email_events_list" class="divide-y divide-gray-200">
+      <%= render partial: "email_event", collection: @events, as: :event %>
+    </tbody>
+  </table>
+</div>
+
